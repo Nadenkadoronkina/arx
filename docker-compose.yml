@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  user-service:
+    build: ./user-service
+    ports:
+      - "5000:5000"
+    environment:
+      - MESSAGE_SERVICE_URL=http://message-service:5001
+    networks:
+      - app-network
+
+  message-service:
+    build: ./message-service
+    ports:
+      - "5001:5001"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
